@@ -1,20 +1,12 @@
 # LiveText for QuickLook
 
-Select and copy text directly from an image preview on Windows.
+Copy text from a screenshot without leaving QuickLook.
 
-<p align="center">
-  <img src="assets/readme/demo.gif" width="780" alt="Open a sample image with Space, drag to highlight Object number 0472, then press Ctrl+C to copy the recognized text.">
-</p>
+![Dragging across the message in a sample Windows dialog](assets/readme/window.gif)
 
-<p align="center"><sub>QuickLook 4.6.0 · Actual OCR selection on a sample image, with animated shortcut instructions. <a href="assets/readme/demo-still.png">View still</a></sub></p>
+Press <kbd>Space</kbd> to preview the screenshot. Drag over the words you want and press <kbd>Ctrl</kbd> + <kbd>C</kbd>. Use <kbd>Ctrl</kbd> + <kbd>A</kbd> for all recognized text.
 
-## How to use
-
-- Press <kbd>Space</kbd> on an image in File Explorer.
-- Drag across the recognized text.
-- Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to copy, or <kbd>Ctrl</kbd> + <kbd>A</kbd> to select all.
-
-Recognition runs locally through Windows OCR, with additional magnified passes for smaller text. Images are decoded once and recognized in the background; closing the preview cancels the recognition task.
+<sub>Sample Windows dialog captured for this demo. LiveText rendered the selection. The pointer is animated. [Still image](assets/readme/window.png)</sub>
 
 ## Compatibility
 
