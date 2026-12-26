@@ -1,0 +1,34 @@
+name: Publish LiveText Release
+on:
+  push:
+    paths:
+      - '.github/workflows/release.yml'
+      - 'download/QuickLook.Plugin.LiveText.qlplugin'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate QuickLook plugin package
+        shell: python
+        run: |
+          import zipfile, hashlib, xml.etree.ElementTree as ET
+          p = 'download/QuickLook.Plugin.LiveText.qlplugin'
+          with zipfile.ZipFile(p) as z:
+              assert set(z.namelist()) == {'QuickLook.Plugin.LiveText.dll', 'QuickLook.Plugin.Metadata.config'}
+              root = ET.fromstring(z.read('QuickLook.Plugin.Metadata.config'))
+              assert root.findtext('Namespace') == 'QuickLook.Plugin.LiveText'
+              assert root.findtext('Version') == '1.0.0'
+              actual = hashlib.sha256(z.read('QuickLook.Plugin.LiveText.dll')).hexdigest().upper()
+              assert actual == '9DFE6F86ECB5E0728CE5D9DC8A308EDBD3FD13C820B76B2A2E6284B9E92CF1EE', actual
+      - name: Publish v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --target "$GITHUB_SHA" --title "LiveText v1.0.0" --notes "Initial QuickLook LiveText package. Select a .qlplugin in File Explorer, press Space, install, and restart QuickLook. Then press Space on an image, drag-select recognized text, and press Ctrl+C." 
+          gh release upload v1.0.0 download/QuickLook.Plugin.LiveText.qlplugin --clobber
